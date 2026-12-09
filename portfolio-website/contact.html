@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Digvijay Bhapkar</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Digvijay Bhapkar</a>
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu">☰</button>
+      <nav id="nav-menu" class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+      <button id="theme-btn" class="theme-btn">Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-top">
+      <div class="container">
+        <h1>Contact Me</h1>
+        <p>Send a message or reach out using the details on the side.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cards-2">
+        <form id="contact-form" class="card">
+          <h2>Message Form</h2>
+
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required />
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn primary-btn">Send Message</button>
+          <p id="form-msg" class="form-msg"></p>
+        </form>
+
+        <div class="card">
+          <h2>Other Ways to Connect</h2>
+          <p><strong>Email:</strong> digvijaybhapkar.intern@example.com</p>
+          <p><strong>City:</strong> Pune, India</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com" target="_blank">github.com/digvijay-demo</a></p>
+          <p><strong>LinkedIn:</strong> <a href="https://linkedin.com" target="_blank">linkedin.com/in/digvijay-demo</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <p>© <span id="year">2026</span> Digvijay Bhapkar. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

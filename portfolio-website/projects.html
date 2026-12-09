@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - Digvijay Bhapkar</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Digvijay Bhapkar</a>
+      <button id="menu-btn" class="menu-btn" aria-label="Open menu">☰</button>
+      <nav id="nav-menu" class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button id="theme-btn" class="theme-btn">Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-top">
+      <div class="container">
+        <h1>My Projects</h1>
+        <p>Click a filter button to view projects by type.</p>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-type="all">All</button>
+          <button class="filter-btn" data-type="js">JavaScript</button>
+          <button class="filter-btn" data-type="css">HTML &amp; CSS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cards-3" id="project-list">
+        <div class="card project-item" data-type="js">
+          <span class="tag">JavaScript</span>
+          <h3>Simple To-Do App</h3>
+          <p>Add tasks, mark them done, and delete finished items using basic DOM methods.</p>
+        </div>
+
+        <div class="card project-item" data-type="css">
+          <span class="tag">HTML &amp; CSS</span>
+          <h3>Bookstore Landing Page</h3>
+          <p>A responsive page with a top bar, hero section, featured books, and footer.</p>
+        </div>
+
+        <div class="card project-item" data-type="css">
+          <span class="tag">HTML &amp; CSS</span>
+          <h3>Weather Card UI</h3>
+          <p>Practice project using CSS Grid to arrange weather cards evenly.</p>
+        </div>
+
+        <div class="card project-item" data-type="js">
+          <span class="tag">JavaScript</span>
+          <h3>Tip &amp; Bill Splitter</h3>
+          <p>Small calculator that computes tip amount and split per person.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <p>© <span id="year">2026</span> Digvijay Bhapkar. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
