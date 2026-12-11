@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 3: Advanced CSS Layout &amp; Motion Lab</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="pill-tag">Task 03 // CSS Architecture</span>
+        <h1>Layout Systems &amp; Micro-Interactions</h1>
+      </div>
+
+      <nav class="primary-nav" aria-label="Challenge Sections">
+        <a href="#flexbox-lab" class="nav-link">01. Flexbox</a>
+        <a href="#grid-lab" class="nav-link">02. Bento Grid</a>
+        <a href="#motion-lab" class="nav-link">03. Motion &amp; 3D</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Part 1: Advanced Flexbox Architecture -->
+    <section id="flexbox-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Module 01 // One-Dimensional Distribution</span>
+          <h2>Flexbox Testimonial &amp; Feature Strip</h2>
+          <p>
+            Uses <code>flex: 1 1 280px</code>, <code>align-items: stretch</code>, featured center elevation, and responsive order reflow below <code>768px</code>.
+          </p>
+        </div>
+
+        <div class="flex-showcase">
+          <article class="flex-card">
+            <div class="card-top">
+              <span class="metric-chip">99.4% Lighthouse</span>
+              <p class="quote">
+                "Switching from fixed pixel widths to fluid Flexbox tracks eliminated horizontal overflow across every tablet breakpoint."
+              </p>
+            </div>
+            <footer class="author-meta">
+              <div class="avatar" aria-hidden="true">NK</div>
+              <div>
+                <h3>Neha Kulkarni</h3>
+                <span>Frontend Systems Intern</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="flex-card flex-card--featured">
+            <div class="card-top">
+              <span class="metric-chip metric-chip--accent">Featured Benchmark</span>
+              <p class="quote">
+                "Combining <code>margin-top: auto</code> inside flex columns keeps author footers pinned cleanly regardless of quote length."
+              </p>
+            </div>
+            <footer class="author-meta">
+              <div class="avatar avatar--accent" aria-hidden="true">SN</div>
+              <div>
+                <h3>Siddharth Nair</h3>
+                <span>UI Architecture Lead</span>
+              </div>
+            </footer>
+          </article>
+
+          <article class="flex-card">
+            <div class="card-top">
+              <span class="metric-chip">Zero JS Layout</span>
+              <p class="quote">
+                "Intentional <code>gap</code> spacing and <code>flex-wrap</code> handle multi-row transitions without brittle negative margins."
+              </p>
+            </div>
+            <footer class="author-meta">
+              <div class="avatar" aria-hidden="true">PS</div>
+              <div>
+                <h3>Pooja Sharma</h3>
+                <span>Product Design Fellow</span>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: Advanced CSS Grid Bento Dashboard -->
+    <section id="grid-lab" class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Module 02 // Two-Dimensional Intrinsic Grid</span>
+          <h2>Responsive Bento Telemetry Matrix</h2>
+          <p>
+            Powered by <code>grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))</code>, explicit span hierarchy, and <code>grid-auto-flow: dense</code>.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide">
+            <div class="bento-header">
+              <span class="bento-index">01 // CORE</span>
+              <span class="status-dot">Live Track</span>
+            </div>
+            <h3>Intrinsic Track Sizing</h3>
+            <p>
+              <code>repeat(auto-fit, minmax(260px, 1fr))</code> automatically recalculates column counts from 3 columns down to 1 without rigid breakpoint overrides.
+            </p>
+            <div class="code-pill">grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));</div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-header">
+              <span class="bento-index">02 // BOX</span>
+            </div>
+            <h3>Fluid Clamp Scale</h3>
+            <p>Typography scales smoothly between viewport bounds using <code>clamp()</code> functions.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-header">
+              <span class="bento-index">03 // FLOW</span>
+            </div>
+            <h3>Dense Auto-Placement</h3>
+            <p><code>grid-auto-flow: dense</code> backfills gaps left by multi-column feature cards.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-header">
+              <span class="bento-index">04 // TOKENS</span>
+            </div>
+            <h3>Scoped Custom Properties</h3>
+            <p>Centralized surface, border, and elevation variables keep card skins uniform.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-header">
+              <span class="bento-index">05 // A11Y</span>
+            </div>
+            <h3>Keyboard Focus Rings</h3>
+            <p>High-contrast <code>:focus-visible</code> outlines ensure full keyboard navigability.</p>
+          </article>
+
+          <article class="bento-card bento-card--wide">
+            <div class="bento-header">
+              <span class="bento-index">06 // COMPOSITING</span>
+              <span class="status-dot">60 FPS</span>
+            </div>
+            <h3>GPU-Accelerated Transforms</h3>
+            <p>
+              Hover states animate <code>transform</code> and <code>opacity</code> on compositor layers rather than triggering expensive layout reflows.
+            </p>
+            <div class="code-pill">will-change: transform; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 3: Advanced CSS Motion & 3D Interaction Lab -->
+    <section id="motion-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Module 03 // Keyframes, 3D Perspective &amp; Transitions</span>
+          <h2>Interactive Motion &amp; State Lab</h2>
+          <p>
+            Demonstrates shimmer CTA transitions, dual-ring keyframe loaders, and a pure-CSS 3D flip card (hover or keyboard-focus to flip).
+          </p>
+        </div>
+
+        <div class="motion-grid">
+          <!-- Shimmer CTA + Underline Link -->
+          <article class="motion-panel">
+            <span class="panel-tag">Transition + Pseudo-Element</span>
+            <h3>Shimmer CTA &amp; Nav Underline</h3>
+            <p>
+              Uses a skewed <code>::before</code> light sweep and cubic-bezier spring lift on hover and focus.
+            </p>
+            <div class="action-row">
+              <button type="button" class="shimmer-btn">Deploy Preview</button>
+              <a href="#flexbox-lab" class="slide-link">Back to top ↑</a>
+            </div>
+          </article>
+
+          <!-- Dual-Ring Keyframe Loader -->
+          <article class="motion-panel">
+            <span class="panel-tag">@keyframes Choreography</span>
+            <h3>Dual-Axis Orbital Spinner</h3>
+            <p>
+              Counter-rotating concentric rings with variable border arcs and staggered animation timing.
+            </p>
+            <div class="loader-stage" role="status" aria-label="Loading preview">
+              <div class="orbital-spinner"></div>
+              <span class="loader-label">Syncing modules...</span>
+            </div>
+          </article>
+
+          <!-- Pure CSS 3D Flip Card -->
+          <div class="flip-scene" tabindex="0" aria-label="Interactive 3D flip card. Hover or focus to reveal back side.">
+            <div class="flip-card">
+              <div class="flip-face flip-face--front">
+                <span class="panel-tag">3D Transform // Front</span>
+                <h3>Hover or Focus Card</h3>
+                <!-- <p>Built with <code>perspective: 1000px</code> and <code>transform-style: preserve-3d</code>.</p> -->
+                <span class="flip-hint">Flip 180° ↻</span>
+              </div>
+              <div class="flip-face flip-face--back">
+                <span class="panel-tag panel-tag--light">3D Transform // Back</span>
+                <h3>Pure CSS State</h3>
+                <!-- <p>No JavaScript required—uses <code>backface-visibility: hidden</code> and <code>rotateY(180deg)</code>.</p> -->
+                <span class="flip-hint">GPU Composited ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Task 03 // Advanced CSS Challenge — Flexbox, Intrinsic Grid &amp; Keyframe Motion</p>
+      <span>Built with Semantic HTML5 &amp; Modern CSS3</span>
+    </div>
+  </footer>
+</body>
+</html>

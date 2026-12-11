@@ -1,45 +1,77 @@
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
 
-const menuBtn = document.getElementById("menu-btn");
-const navMenu = document.getElementById("nav-menu");
-
-if (menuBtn && navMenu) {
-  menuBtn.addEventListener("click", function () {
-    navMenu.classList.toggle("show");
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
   });
 
-  const navLinks = navMenu.querySelectorAll("a");
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      navMenu.classList.remove("show");
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
     });
   });
 }
 
-// Simple contact form validation & message
-const orderForm = document.getElementById("order-form");
-const formStatus = document.getElementById("form-status");
+const contactForm = document.getElementById("contact-form");
+const feedbackEl = document.getElementById("form-feedback");
 
-if (orderForm && formStatus) {
-  orderForm.addEventListener("submit", function (event) {
+function showFieldError(id, msg) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = msg;
+}
+
+if (contactForm && feedbackEl) {
+  contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const message = document.getElementById("message").value.trim();
+    const name = document.getElementById("client-name").value.trim();
+    const email = document.getElementById("client-email").value.trim();
+    const phone = document.getElementById("client-phone").value.trim();
+    const message = document.getElementById("client-message").value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (name === "" || email === "" || phone === "" || message === "") {
-      formStatus.textContent = "Please fill in all fields before submitting.";
+    let valid = true;
+
+    if (name.length < 2) {
+      showFieldError("err-name", "Please enter your name.");
+      valid = false;
+    } else {
+      showFieldError("err-name", "");
+    }
+
+    if (!emailRegex.test(email)) {
+      showFieldError("err-email", "Please enter a valid email address.");
+      valid = false;
+    } else {
+      showFieldError("err-email", "");
+    }
+
+    if (phone.length < 4) {
+      showFieldError("err-phone", "Please enter a phone number or business name.");
+      valid = false;
+    } else {
+      showFieldError("err-phone", "");
+    }
+
+    if (message.length < 8) {
+      showFieldError("err-message", "Please share a short message about your project.");
+      valid = false;
+    } else {
+      showFieldError("err-message", "");
+    }
+
+    if (!valid) {
+      feedbackEl.textContent = "";
       return;
     }
 
-    formStatus.textContent = "Thank you, " + name + "! We received your inquiry.";
-    orderForm.reset();
+    feedbackEl.textContent = `Thanks, ${name}! Your inquiry for Persona has been validated.`;
+    contactForm.reset();
   });
 }
 
-// Current year in footer
-const yearEl = document.getElementById("year");
-if (yearEl) {
-  yearEl.textContent = new Date().getFullYear();
+const yearSpan = document.getElementById("year");
+if (yearSpan) {
+  yearSpan.textContent = String(new Date().getFullYear());
 }

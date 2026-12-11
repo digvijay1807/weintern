@@ -3,151 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SunnySide Bakery - Fresh Bread &amp; Pastries</title>
+  <title>Persona — Responsive Web Design &amp; Interactive Landing Studio</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header>
-    <div class="nav-container">
-      <a href="#home" class="logo">SunnySide Bakery</a>
-      <button id="menu-btn" class="menu-btn" aria-label="Open menu">☰</button>
-      <nav id="nav-menu" class="nav-menu">
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand">Persona<span>.</span></a>
+
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
+        <a href="#showcase">Showcase</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="#contact" class="nav-cta">Order Now</a>
+
+      <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
     </div>
   </header>
 
   <main>
+    <!-- Hero Section -->
     <section id="home" class="hero">
-      <div class="container hero-box">
-        <div class="hero-text">
-          <p class="badge-text">Baked Fresh Every Morning</p>
-          <h1>Warm bread, flaky croissants, and homemade cakes.</h1>
-          <p>
-            SunnySide Bakery makes fresh sourdough loaves, morning pastries, and custom celebration cakes using simple, quality ingredients.
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Persona Digital // Web &amp; UI Studio</span>
+          <h1>Websites that turn visitors into real inquiries.</h1>
+          <p class="hero-sub">
+            Persona designs fast, mobile-first websites and interactive landing pages for local businesses, service providers, and modern brands.
           </p>
-          <div class="btn-group">
-            <a href="#contact" class="btn primary-btn">Get Started</a>
-            <a href="#services" class="btn secondary-btn">See Menu &amp; Services</a>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Book a Free Call</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
           </div>
+          <ul class="hero-metrics">
+            <li><strong>&lt; 768px</strong><span>Mobile-First Grid</span></li>
+            <li><strong>6 Core</strong><span>Service Offerings</span></li>
+            <li><strong>100%</strong><span>Semantic HTML &amp; CSS</span></li>
+          </ul>
         </div>
-        <div class="hero-box-card">
-          <h2>Today's Morning Batch</h2>
-          <p><strong>7:30 AM:</strong> Country Sourdough &amp; Seeded Loaves</p>
-          <p><strong>8:30 AM:</strong> Butter Croissants &amp; Cinnamon Rolls</p>
-          <p><strong>10:00 AM:</strong> Fruit Tarts &amp; Lemon Muffins</p>
-        </div>
+
+        <aside class="hero-preview" aria-label="Featured Persona work">
+          <div class="preview-card">
+            <span class="preview-badge">Featured Builds</span>
+            <h2>Recent Studio Work</h2>
+            <ul class="preview-list">
+              <li>
+                <strong>Jaydeep Elevators</strong>
+                <span>Service inquiry layout &amp; clear mobile hierarchy</span>
+              </li>
+              <li>
+                <strong>Soham Akhade</strong>
+                <span>Personal creative showcase &amp; clean visual flow</span>
+              </li>
+              <li>
+                <strong>Beardo 3D Sample</strong>
+                <span>Interactive product presentation &amp; visual depth</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </section>
 
+    <!-- Services Section (6 Cards) -->
     <section id="services" class="section">
       <div class="container">
-        <h2>Our Services</h2>
-        <p class="section-sub">Simple options for everyday mornings, family events, and local cafes.</p>
+        <div class="section-header">
+          <span class="eyebrow">Services</span>
+          <h2>Everything needed to launch and convert online</h2>
+          <p>Structured sections, clear calls to action, and responsive cards tailored to your business goals.</p>
+        </div>
 
-        <div class="cards-3">
-          <div class="card">
-            <h3>Daily Breads</h3>
-            <p>Crusty sourdough, whole wheat sandwich loaves, and garlic dinner rolls baked fresh each morning.</p>
-          </div>
-          <div class="card">
-            <h3>Morning Pastries</h3>
-            <p>Flaky butter croissants, pain au chocolat, fruit danishes, and soft cinnamon buns.</p>
-          </div>
-          <div class="card">
-            <h3>Custom Cakes</h3>
-            <p>Made-to-order birthday cakes, tea cakes, and cupcakes decorated to match your occasion.</p>
-          </div>
-          <div class="card">
-            <h3>Event Boxes</h3>
-            <p>Assorted pastry and sandwich boxes prepared for meetings, workshops, and weekend gatherings.</p>
-          </div>
-          <div class="card">
-            <h3>Cafe Supply</h3>
-            <p>Consistent daily wholesale deliveries of fresh breads and pastries for nearby cafes.</p>
-          </div>
-          <div class="card">
-            <h3>Local Pickup</h3>
-            <p>Quick counter pickup so you can grab your pre-ordered treats without waiting in line.</p>
-          </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="card-num">01</span>
+            <h3>Business Landing Pages</h3>
+            <p>Focused single-page experiences structured around value proposition, social proof, and clear conversion actions.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-num">02</span>
+            <h3>Responsive Mobile UI</h3>
+            <p>Layouts engineered with Flexbox, CSS Grid, and media queries so typography and buttons stay effortless below 768px.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-num">03</span>
+            <h3>Local Business Sites</h3>
+            <p>Practical web presence for clinics, cafes, contractors, and shops looking to capture local leads.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-num">04</span>
+            <h3>Interactive UI Polish</h3>
+            <p>Smooth hover states, accessible focus rings, and subtle motion that guide attention without clutter.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-num">05</span>
+            <h3>Lead &amp; Inquiry Forms</h3>
+            <p>Clean contact workflows with field validation and instant feedback so prospective clients can reach out easily.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="card-num">06</span>
+            <h3>Fast Static Deployment</h3>
+            <p>Lightweight front-end builds organized for smooth version control on GitHub and fast edge hosting.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section warm-bg">
-      <div class="container cards-2">
-        <div class="card">
-          <h2>About SunnySide Bakery</h2>
+    <!-- Showcase & Trust Section -->
+    <section id="showcase" class="section section-tint">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Project Highlights</span>
+          <h2>Built for clarity, speed, and brand identity</h2>
+          <p>Examples from our existing build lineup across service businesses, personal profiles, and product showcases.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <span class="chip">Industrial &amp; Service</span>
+            <h3>Jaydeep Elevators</h3>
+            <p>Clear service presentation, structured contact flow, and straightforward navigation for rapid inquiries.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="chip">Portfolio &amp; Identity</span>
+            <h3>Soham Akhade</h3>
+            <p>Clean visual pacing and organized sections designed to spotlight creative work without distraction.</p>
+          </article>
+
+          <article class="showcase-card">
+            <span class="chip">Interactive Sample</span>
+            <h3>Beardo 3D Showcase</h3>
+            <p>Modern visual framing and depth-focused presentation built to make product highlights stand out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-card">
+          <span class="eyebrow">About Persona</span>
+          <h2>Why we keep landing pages focused</h2>
           <p>
-            Started as a small neighborhood oven, SunnySide Bakery focuses on honest recipes, slow fermentation, and friendly service.
-          </p>
-          <p>
-            Whether you stop by for a quick coffee companion or order a cake for a family dinner, we keep every batch small and fresh.
+            Visitors decide within seconds whether a site feels trustworthy and easy to use. Persona removes visual noise and guides users step by step from headline to action.
           </p>
         </div>
-        <div class="card">
-          <h2>Why Customers Come Back</h2>
-          <ul class="simple-list">
-            <li>Freshly baked items straight from the oven every morning</li>
-            <li>Clear pricing with no hidden charges on custom orders</li>
-            <li>Friendly help choosing flavors and box sizes</li>
-            <li>Convenient local pickup in the heart of town</li>
+
+        <div class="about-card">
+          <h3>How Every Build Is Structured</h3>
+          <ul class="check-list">
+            <li>Clear value statement above the fold on desktop and mobile</li>
+            <li>Consistent spacing, readable contrast, and touch-friendly buttons</li>
+            <li>Accessible forms and clean, maintainable HTML/CSS/JS code</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="container cards-2">
-        <form id="order-form" class="card">
-          <h2>Contact Us / Place an Inquiry</h2>
+    <!-- Contact Form Section -->
+    <section id="contact" class="section section-tint">
+      <div class="container contact-grid">
+        <form id="contact-form" class="contact-form" novalidate>
+          <span class="eyebrow">Start a Project</span>
+          <h2>Request a Landing Page</h2>
 
-          <div class="form-row">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name" required />
+          <div class="field">
+            <label for="client-name">Name</label>
+            <input type="text" id="client-name" name="name" placeholder="Your full name" required />
+            <small class="error-text" id="err-name"></small>
           </div>
 
-          <div class="form-row">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="Enter your email" required />
+          <div class="field">
+            <label for="client-email">Email</label>
+            <input type="email" id="client-email" name="email" placeholder="you@example.com" required />
+            <small class="error-text" id="err-email"></small>
           </div>
 
-          <div class="form-row">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" placeholder="Enter your phone number" required />
+          <div class="field">
+            <label for="client-phone">Phone / Business Type</label>
+            <input type="text" id="client-phone" name="phone" placeholder="+91 98XXX XXXXX or Business Name" required />
+            <small class="error-text" id="err-phone"></small>
           </div>
 
-          <div class="form-row">
-            <label for="message">Order or Message</label>
-            <textarea id="message" rows="4" placeholder="Tell us what you need, date, or questions..." required></textarea>
+          <div class="field">
+            <label for="client-message">Project Details</label>
+            <textarea id="client-message" name="message" rows="4" placeholder="Tell us about your business and what you want to achieve..." required></textarea>
+            <small class="error-text" id="err-message"></small>
           </div>
 
-          <button type="submit" class="btn primary-btn">Book Now</button>
-          <p id="form-status" class="form-status"></p>
+          <button type="submit" class="btn btn-primary submit-btn">Send Inquiry</button>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
         </form>
 
-        <div class="card">
-          <h2>Bakery Details</h2>
-          <p><strong>Address:</strong> 42 MG Road, Camp, Pune</p>
-          <p><strong>Hours:</strong> Tue – Sun, 7:30 AM – 8:00 PM</p>
-          <p><strong>Phone:</strong> +91 98230 11223</p>
-          <p><strong>Email:</strong> hello@sunnysidebakery-demo.example</p>
-        </div>
+        <aside class="contact-aside">
+          <h3>Direct Studio Contact</h3>
+          <p>Ready to launch or refresh a landing page? Reach out directly or submit the inquiry form.</p>
+          <ul class="meta-list">
+            <li><strong>Studio:</strong> Persona Digital</li>
+            <li><strong>Base:</strong> Pune, Maharashtra</li>
+            <li><strong>Email:</strong> persona.studio@example.com</li>
+            <li><strong>Response Time:</strong> Within 24 hours</li>
+          </ul>
+        </aside>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-box">
-      <p>© <span id="year">2026</span> SunnySide Bakery. All rights reserved.</p>
-      <div class="footer-links">
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <p>© <span id="year">2026</span> Persona. All rights reserved.</p>
+      <div class="footer-nav">
         <a href="#home">Home</a>
         <a href="#services">Services</a>
-        <a href="#about">About</a>
+        <a href="#showcase">Showcase</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
