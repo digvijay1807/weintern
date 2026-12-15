@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Persona Digital | Contact</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">Persona Digital</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list" id="primaryNav">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">Contact Us</h1>
+      <p class="section-subtitle">Send your project details and we will get back to you promptly.</p>
+
+      <div class="grid-2">
+        <form id="contactForm" class="card" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" />
+            <p class="error-text" id="nameError"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+            <p class="error-text" id="emailError"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us what you need (at least 10 characters)"></textarea>
+            <p class="error-text" id="messageError"></p>
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="card">
+          <h3>Direct Info</h3>
+          <p style="margin-bottom: 0.75rem;"><strong>Location:</strong> Pune, Maharashtra, India</p>
+          <p style="margin-bottom: 0.75rem;"><strong>Email:</strong> personadigital26@gmail.com</p>
+          <p><strong>Hours:</strong> Monday – Saturday, 10:00 AM – 6:30 PM IST</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p class="brand">Persona Digital</p>
+        <p style="color: var(--muted); font-size: 0.9rem;">Pune, Maharashtra • Web Design &amp; Frontend Solutions</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
