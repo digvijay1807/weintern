@@ -20,8 +20,11 @@ Focused on multi-page responsive web development, database-backed CRUD operation
   - Multi-page responsive website (`Home`, `About`, `Services`, `Contact`) built with semantic HTML5, CSS Flexbox/Grid, and vanilla ES6+ JavaScript.
   - Includes a mobile hamburger navigation menu, validated contact form, and design decisions documentation (`docs/design-decisions.md`).
   - **Live Demo:** `https://digvijay1807.github.io/weintern/Week2/persona-company-site/`
-- **Task 2 — CRUD Employee Management System:** *In Progress*
-- **Task 3 — Authentication System:** *Upcoming*
+- **Task 2 — CRUD Employee Management System ([`Week2/Employee Management System`](./Week2/Employee%20Management%20System)):**
+  - Node.js, Express, and MySQL (`mysql2`) REST API with parameterized CRUD endpoints, search/sort query support, input validation, and Postman collection.
+  - Vanilla JS frontend with modal create/edit flows, delete confirmation, and event delegation.
+- **Task 3 — Authentication System ([`Week2/auth-system`](./Week2/auth-system)):**
+  - Standalone JWT authentication module with `bcryptjs` password hashing, `authMiddleware.js`, registration/login/logout/`/me` routes, MySQL `users` schema, endpoint docs, and protected dashboard UI.
 
 ---
 
@@ -30,6 +33,8 @@ Focused on multi-page responsive web development, database-backed CRUD operation
 ```text
 weintern/
 ├── README.md
-├── Week1/                          # Week 1 Frontend Assignments (Tasks 1–3)
+├── Week1/                                    # Week 1 Frontend Assignments (Tasks 1–3)
 └── Week2/
-    └── persona-company-site/       # Week 2 Task 1: Responsive Company Website
+    ├── persona-company-site/                 # Week 2 Task 1: Responsive Company Website
+    ├── Employee Management System/           # Week 2 Task 2: CRUD Employee Management System
+    └── auth-system/                          # Week 2 Task 3: JWT Authentication System
