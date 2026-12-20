@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Auth System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Create Account</h1>
+    <p class="subtitle">Register to access the protected dashboard.</p>
+
+    <form id="registerForm" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required minlength="2" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password (8+ characters)</label>
+        <input type="password" id="password" name="password" required minlength="8" />
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+      <p id="message" class="error" role="status"></p>
+    </form>
+
+    <p class="footer-link">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registerForm');
+      const message = document.getElementById('message');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        message.className = 'error';
+        message.textContent = '';
+
+        const payload = {
+          username: form.username.value.trim(),
+          email: form.email.value.trim(),
+          password: form.password.value
+        };
+
+        try {
+          const res = await fetch(`${AUTH_API}/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (!res.ok) {
+            message.textContent = data.error || 'Registration failed.';
+            return;
+          }
+
+          message.className = 'success';
+          message.textContent = 'Account created. Redirecting to login...';
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 900);
+        } catch {
+          message.textContent = 'Network error. Is the auth server running on port 5001?';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

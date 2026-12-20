@@ -1,0 +1,7 @@
+---
+
+### 8. `.gitignore` (`Week2/auth-system/.gitignore`)
+
+```gitignore
+backend/node_modules/
+backend/.env

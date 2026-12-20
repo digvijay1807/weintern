@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protected Dashboard | Auth System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <main class="card card-wide">
+    <div class="topbar">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Session Active</span>
+          <span class="subtitle" style="margin-bottom: 0;">JWT Protected</span>
+        </div>
+        <h1>Protected Dashboard</h1>
+        <p class="subtitle" style="margin-bottom: 0;">Verified via Bearer JWT middleware</p>
+      </div>
+      <button id="logoutBtn" type="button" class="btn btn-secondary">Logout</button>
+    </div>
+
+    <div id="profileBox" class="info-grid">
+      <div class="info-box"><span class="info-label">Status</span><span class="info-value">Checking session...</span></div>
+    </div>
+    <div id="statusBanner" class="banner" role="status"></div>
+  </main>
+
+  <script>
+    function escapeText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const profileBox = document.getElementById('profileBox');
+      const statusBanner = document.getElementById('statusBanner');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      const data = await requireAuth();
+      if (!data) return;
+
+      profileBox.innerHTML = `
+        <div class="info-box">
+          <span class="info-label">User ID</span>
+          <span class="info-value">${escapeText(data.user.sub)}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Username</span>
+          <span class="info-value">${escapeText(data.user.username)}</span>
+        </div>
+        <div class="info-box">
+          <span class="info-label">Email</span>
+          <span class="info-value">${escapeText(data.user.email)}</span>
+        </div>
+      `;
+
+      logoutBtn.addEventListener('click', async () => {
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = 'Logging out...';
+        const token = getToken();
+
+        try {
+          await fetch(`${AUTH_API}/logout`, {
+            method: 'POST',
+            headers: token ? { Authorization: `Bearer ${token}` } : {}
+          });
+        } finally {
+          clearSession();
+          statusBanner.className = 'banner success';
+          statusBanner.textContent = 'Logged out. Redirecting to login...';
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 500);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
